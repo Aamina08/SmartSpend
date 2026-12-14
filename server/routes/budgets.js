@@ -2,6 +2,7 @@ const express = require("express");
 const auth = require("../middleware/auth");
 const Budget = require("../models/Budget");
 const Transaction = require("../models/Transaction");
+const { checkBudgetThresholds, checkMonthlyBudgetExceeded } = require("../utils/notifications");
 
 const router = express.Router();
 router.use(auth);
@@ -41,6 +42,12 @@ router.post("/", async (req, res) => {
       { limit: req.body.limit },
       { upsert: true, new: true, runValidators: true }
     );
+    try {
+      await checkBudgetThresholds(req.user.id, month, budget.category);
+      await checkMonthlyBudgetExceeded(req.user.id, month);
+    } catch (notifyError) {
+      console.error("Notification failed:", notifyError.message);
+    }
     res.status(201).json(budget);
   } catch (error) {
     res.status(400).json({ message: "Could not save budget", error: error.message });

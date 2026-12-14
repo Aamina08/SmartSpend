@@ -22,6 +22,37 @@ button { cursor: pointer; }
 
 .row-actions { display: flex; align-items: center; gap: 2px; }
 
+.notification-wrap { position: relative; }
+.notification-button { position: relative; }
+.notification-badge { position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 6px; display: grid; place-items: center; border: 2px solid #fff; border-radius: 99px; background: #e15353; color: #fff; font-size: 10px; font-weight: 800; line-height: 1; }
+.notification-panel { position: absolute; top: calc(100% + 10px); right: 0; z-index: 40; width: min(380px, calc(100vw - 24px)); max-height: min(520px, calc(100vh - 140px)); display: flex; flex-direction: column; overflow: hidden; border: 1px solid #e8ebf0; border-radius: 16px; background: #fff; box-shadow: 0 24px 60px rgba(31,38,58,.16); }
+.notification-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px 18px 12px; border-bottom: 1px solid #eef0f4; }
+.notification-panel-head h3 { margin: 0 0 3px; color: #262d3d; font-size: 15px; }
+.notification-panel-head p { margin: 0; color: #9aa0ac; font-size: 12px; }
+.notification-list { overflow-y: auto; }
+.notification-item { width: 100%; display: flex; align-items: flex-start; gap: 12px; padding: 14px 18px; border: 0; border-bottom: 1px solid #f2f3f6; background: #fff; text-align: left; }
+.notification-item:last-child { border-bottom: 0; }
+.notification-item.unread { background: #f8f7ff; }
+.notification-item:hover { background: #f6f6fb; }
+.notification-icon { width: 38px; height: 38px; flex: 0 0 38px; display: grid; place-items: center; border-radius: 11px; }
+.notification-icon.budget-warning { color: #d97706; background: #fff3df; }
+.notification-icon.budget-exceeded { color: #d92d20; background: #fff1f1; }
+.notification-icon.transaction-created { color: #16a34a; background: #eaf8ef; }
+.notification-icon.transaction-updated { color: #0284c7; background: #e9f5ff; }
+.notification-icon.transaction-deleted { color: #7c8392; background: #f4f5f8; }
+.notification-icon.other { color: #6961df; background: #efefff; }
+.notification-body { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.notification-title { color: #363d4d; font-size: 13px; font-weight: 800; }
+.notification-message { color: #6f7582; font-size: 12px; line-height: 1.45; }
+.notification-meta { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 3px; color: #a1a6b1; font-size: 11px; }
+.notification-type { font-weight: 700; }
+.unread-dot { width: 8px; height: 8px; flex: 0 0 8px; margin-top: 5px; border-radius: 50%; background: #6961df; }
+.notification-empty { display: grid; place-items: center; justify-items: center; gap: 6px; padding: 44px 20px; color: #9da3af; text-align: center; }
+.notification-empty h4 { margin: 6px 0 0; color: #3b4251; font-size: 14px; }
+.notification-empty p { margin: 0; font-size: 12px; line-height: 1.5; }
+
 @media (max-width: 1100px) { .summary-grid { grid-template-columns:repeat(2,1fr) }.dashboard-grid { grid-template-columns:1fr }.category-panel { height:auto }.budget-grid { grid-template-columns:repeat(2,1fr) } }
 @media (max-width: 760px) { .auth-page { grid-template-columns:1fr;padding:24px;background:#fff }.auth-brand { display:none }.auth-card { justify-self:center }.sidebar { transform:translateX(-100%);transition:.25s }.sidebar.open { transform:translateX(0);box-shadow:20px 0 60px rgba(20,26,40,.15) }.close-nav { margin-left:auto;display:grid;width:34px;height:34px;place-items:center;border:0;background:transparent }.main-content { margin-left:0;padding:0 16px 30px }.topbar { height:82px }.menu-button { display:grid }.topbar > div:nth-child(2) { margin-right:auto;margin-left:12px }.profile span,.profile svg { display:none }.summary-grid { grid-template-columns:1fr 1fr;gap:10px }.summary-card { min-height:96px;padding:12px }.summary-icon { display:none }.summary-card h2 { font-size:17px }.dashboard-grid { display:block }.chart-panel { margin-bottom:10px }.category-panel { margin-bottom:10px }.recent-panel { margin-top:10px }.table-head { display:none }.table-row { grid-template-columns:minmax(160px,1fr) auto;gap:8px;padding:10px 0 }.table-row > .category-pill,.table-row > span:nth-child(3),.table-row > button { display:none }.transactions-page { padding:12px }.page-toolbar { flex-wrap:wrap }.search-box { flex-basis:100% }.page-toolbar select { flex:1 }.budget-grid,.reports-grid { grid-template-columns:1fr }.reports-grid .panel { height:320px }.form-row { grid-template-columns:1fr }.topbar-actions .icon-button { display:none } }
 @media (max-width: 430px) { .summary-grid { grid-template-columns:1fr }.summary-card { min-height:82px }.auth-card { padding:26px 20px }.main-content { padding-inline:12px }.topbar h1 { font-size:22px } }
+
+@media (max-width: 760px) { .topbar-actions .notification-wrap .icon-button { display: grid } .notification-panel { position: fixed; top: 76px; left: 12px; right: 12px; width: auto; } }

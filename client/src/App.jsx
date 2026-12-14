@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import axios from 'axios'
 import {
-  BarChart3, Bell, ChevronDown, CircleDollarSign, LayoutDashboard,
-  LogOut, Menu, Pencil, Plus, Search, Settings, Target, Trash2, WalletCards, X
+  AlertCircle, AlertOctagon, AlertTriangle, BarChart3, Bell, ChevronDown, CircleDollarSign,
+  Edit, LayoutDashboard, LogOut, Menu, Pencil, Plus, Search, Settings, Target, Trash2, WalletCards, X
 } from 'lucide-react'
 import {
   Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Pie, PieChart,
@@ -39,11 +39,29 @@ function App() {
   const [editingTransaction, setEditingTransaction] = useState(null)
   const [budgetModal, setBudgetModal] = useState(false)
   const [notice, setNotice] = useState('')
+  const [notifications, setNotifications] = useState([])
+  const [unreadCount, setUnreadCount] = useState(0)
+  const [notificationPanelOpen, setNotificationPanelOpen] = useState(false)
+  const notificationButtonRef = useRef(null)
 
   const api = useMemo(() => axios.create({
     baseURL: API,
     headers: token ? { Authorization: `Bearer ${token}` } : {}
   }), [token])
+
+  const loadNotifications = async () => {
+    if (!token) return
+    try {
+      const [notificationsRes, unreadRes] = await Promise.all([
+        api.get('/notifications', { params: { limit: 20 } }),
+        api.get('/notifications/unread-count')
+      ])
+      setNotifications(notificationsRes.data.notifications || [])
+      setUnreadCount(unreadRes.data.count || 0)
+    } catch (error) {
+      // Notifications are non-critical — don't block the rest of the app
+    }
+  }
 
   const loadData = async () => {
     if (!token) return
@@ -56,6 +74,7 @@ function App() {
       setSummary(summaryRes.data)
       setTransactions(transactionsRes.data)
       setBudgets(budgetsRes.data)
+      loadNotifications()
     } catch (error) {
       setNotice(error.response?.data?.message || 'Unable to connect to the server')
     }
@@ -64,6 +83,50 @@ function App() {
   useEffect(() => {
     loadData()
   }, [token])
+
+  useEffect(() => {
+    if (!token) return undefined
+    const intervalId = setInterval(() => { loadNotifications() }, 30000)
+    return () => clearInterval(intervalId)
+  }, [token])
+
+  useEffect(() => {
+    const handler = (event) => {
+      if (notificationButtonRef.current && !notificationButtonRef.current.contains(event.target)) {
+        setNotificationPanelOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handler)
+    return () => document.removeEventListener('mousedown', handler)
+  }, [])
+
+  const markNotificationRead = async (id) => {
+    try {
+      await api.patch(`/notifications/${id}/read`)
+      setNotifications((prev) => prev.map((n) => (n._id === id ? { ...n, read: true } : n)))
+      setUnreadCount((prev) => Math.max(0, prev - 1))
+    } catch (error) {
+      // ignore optimistic UI failures silently
+    }
+  }
+
+  const markAllNotificationsRead = async () => {
+    try {
+      await api.patch('/notifications/read-all')
+      setNotifications((prev) => prev.map((n) => ({ ...n, read: true })))
+      setUnreadCount(0)
+    } catch (error) {
+      // ignore failures
+    }
+  }
+
+  const toggleNotificationPanel = () => {
+    setNotificationPanelOpen((prev) => {
+      const next = !prev
+      if (next) loadNotifications()
+      return next
+    })
+  }
 
   const handleAuth = async (event) => {
     event.preventDefault()
@@ -204,7 +267,13 @@ function App() {
             <h1>{activePage}</h1>
           </div>
           <div className="topbar-actions">
-            <button className="icon-button"><Bell size={20} /></button>
+            <div className="notification-wrap" ref={notificationButtonRef}>
+              <button className="icon-button notification-button" onClick={toggleNotificationPanel} aria-label="Notifications">
+                <Bell size={20} />
+                {unreadCount > 0 && <span className="notification-badge">{unreadCount > 99 ? '99+' : unreadCount}</span>}
+              </button>
+              {notificationPanelOpen && <NotificationPanel notifications={notifications} unreadCount={unreadCount} onMarkRead={markNotificationRead} onMarkAllRead={markAllNotificationsRead} onClose={() => setNotificationPanelOpen(false)} />}
+            </div>
             <div className="profile"><div className="avatar">{user?.name?.[0]?.toUpperCase()}</div><span>{user?.name}</span><ChevronDown size={16} /></div>
           </div>
         </header>
@@ -296,6 +365,49 @@ function App() {
 
 function SummaryCard({ label, value, tone }) {
   return <article className="summary-card"><div className={`summary-icon ${tone}`}><CircleDollarSign size={21} /></div><div><p>{label}</p><h2>{formatCurrency(value)}</h2></div></article>
+}
+
+const NOTIFICATION_META = {
+  budget_warning: { Icon: AlertTriangle, className: 'budget-warning', label: 'Budget warning' },
+  budget_exceeded: { Icon: AlertCircle, className: 'budget-exceeded', label: 'Budget exceeded' },
+  monthly_budget_exceeded: { Icon: AlertOctagon, className: 'budget-exceeded', label: 'Monthly budget' },
+  transaction_created: { Icon: Plus, className: 'transaction-created', label: 'Transaction added' },
+  transaction_updated: { Icon: Edit, className: 'transaction-updated', label: 'Transaction updated' },
+  transaction_deleted: { Icon: Trash2, className: 'transaction-deleted', label: 'Transaction deleted' },
+}
+
+function NotificationPanel({ notifications, unreadCount, onMarkRead, onMarkAllRead }) {
+  return (
+    <div className="notification-panel" role="dialog" aria-label="Notifications">
+      <div className="notification-panel-head">
+        <div><h3>Notifications</h3><p>{unreadCount ? `${unreadCount} unread` : 'All caught up'}</p></div>
+        {unreadCount > 0 && <button className="text-button" onClick={onMarkAllRead}>Mark all as read</button>}
+      </div>
+      {notifications.length ? (
+        <div className="notification-list">
+          {notifications.map((item) => {
+            const meta = NOTIFICATION_META[item.type] || { Icon: Bell, className: 'other', label: item.type }
+            return (
+              <button key={item._id} className={`notification-item ${item.read ? 'read' : 'unread'}`} onClick={() => !item.read && onMarkRead(item._id)}>
+                <span className={`notification-icon ${meta.className}`}><meta.Icon size={18} /></span>
+                <span className="notification-body">
+                  <span className="notification-title">{item.title}</span>
+                  <span className="notification-message">{item.message}</span>
+                  <span className="notification-meta">
+                    <span className="notification-type">{meta.label}</span>
+                    <span>{new Date(item.createdAt).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>
+                  </span>
+                </span>
+                {!item.read && <span className="unread-dot" />}
+              </button>
+            )
+          })}
+        </div>
+      ) : (
+        <div className="notification-empty"><Bell size={34} /><h4>No notifications yet</h4><p>Budget alerts and transaction updates will appear here.</p></div>
+      )}
+    </div>
+  )
 }
 
 function PanelHeading({ title, subtitle, action }) {
