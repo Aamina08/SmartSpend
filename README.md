@@ -1,6 +1,6 @@
 # SmartSpend – Personal Finance Management System
 
-SmartSpend is a full-stack personal finance management web application developed using the MERN stack. It helps users track their income and expenses, manage monthly budgets, monitor spending patterns, and understand their financial activities through an interactive dashboard.
+SmartSpend is a full-stack personal finance management web application developed using the MERN stack. It helps users track income and expenses, manage monthly budgets, monitor spending patterns, and understand their financial activities through an interactive dashboard.
 
 ## Table of Contents
 
@@ -19,26 +19,31 @@ SmartSpend is a full-stack personal finance management web application developed
 13. [Future Enhancements](#13-future-enhancements)
 14. [Conclusion](#14-conclusion)
 
+---
 
 ## 1. Project Overview
 
-SmartSpend provides a centralized platform for managing personal finances. Users can record income and expenses, organize transactions by category, create monthly budgets, and monitor their financial progress.
+SmartSpend is a personal finance management application designed to simplify the process of tracking and managing daily financial activities.
 
-The application presents important financial information through an interactive dashboard and visual reports, helping users understand their spending habits and make better financial decisions.
+Users can record income and expenses, organize transactions by category, create monthly budgets, and monitor their financial progress. The application provides an interactive dashboard and financial reports to help users understand their spending habits.
+
+The application is developed using MongoDB, Express.js, React.js, and Node.js (MERN stack).
 
 ## 2. Problem Statement
 
-Managing personal finances manually can be difficult when handling multiple income sources, daily expenses, and monthly spending limits. Manual tracking through notebooks or spreadsheets requires repeated calculations and makes it challenging to monitor spending patterns.
+Managing personal finances manually can be difficult when handling multiple income sources, daily expenses, and monthly spending limits.
 
-SmartSpend addresses these challenges by providing a digital platform that organizes financial transactions, tracks monthly budgets, and displays financial summaries through visual representations.
+Traditional methods such as notebooks and spreadsheets require manual calculations and make it difficult to monitor spending patterns and maintain budgets.
+
+SmartSpend addresses these challenges by providing a centralized digital platform for recording transactions, managing budgets, and viewing financial summaries.
 
 ## 3. Objectives
 
 - Simplify income and expense tracking.
-- Provide a centralized financial management platform.
+- Provide a centralized personal finance management platform.
 - Help users maintain monthly spending limits.
 - Monitor category-wise expenses.
-- Display financial summaries and reports.
+- Display financial summaries through interactive charts.
 - Maintain secure, user-specific financial records.
 - Provide a responsive and user-friendly interface.
 
@@ -47,10 +52,10 @@ SmartSpend addresses these challenges by providing a digital platform that organ
 ### 4.1 User Authentication
 
 - User registration and login.
-- Secure password hashing using bcrypt.
+- Password hashing using bcryptjs.
 - JWT-based authentication.
 - Token validity of seven days.
-- Protected API routes.
+- Protected backend routes.
 - User-specific access to financial records.
 
 ### 4.2 Interactive Dashboard
@@ -66,8 +71,8 @@ SmartSpend addresses these challenges by providing a digital platform that organ
 - Add income and expense transactions.
 - Edit existing transactions.
 - Delete transactions.
-- Search transactions by title.
-- Filter transactions by transaction type.
+- Search transactions.
+- Filter transactions by type.
 - Store transaction amount, category, date, and optional notes.
 
 ### 4.4 Monthly Budget Management
@@ -85,9 +90,15 @@ SmartSpend addresses these challenges by providing a digital platform that organ
 - View current-month category-wise expenses.
 - Display financial information using interactive charts.
 
-### 4.6 Responsive User Interface
+### 4.6 Notification Center
 
-- Dashboard with sidebar navigation.
+- View application notifications.
+- Receive relevant budget-related alerts.
+- Monitor important financial updates.
+
+### 4.7 Responsive User Interface
+
+- Dashboard with navigation.
 - Responsive layouts for desktop and mobile devices.
 - Indian Rupee (₹) currency formatting.
 - Simple and user-friendly interface.
@@ -115,15 +126,15 @@ SmartSpend follows a client-server architecture with three main layers.
 
 ### Frontend Layer
 
-The React.js frontend provides the user interface, handles user interactions, and communicates with the backend using Axios.
+The React.js frontend provides the user interface, handles user interactions, and communicates with the backend through HTTP requests using Axios.
 
 ### Backend Layer
 
-The Node.js and Express.js backend handles API requests, authentication, input validation, and application business logic.
+The Node.js and Express.js backend handles API requests, authentication, validation, and application business logic.
 
 ### Database Layer
 
-MongoDB stores user information, transactions, and monthly budget details. Mongoose is used for schema definition and database operations.
+MongoDB stores user information, transaction records, and monthly budget details. Mongoose is used for schema definition and database operations.
 
 ### Authentication Layer
 
@@ -132,40 +143,40 @@ JWT is used to authenticate users and protect private API endpoints. Passwords a
 ### Architecture Flow
 
 ```text
-              USER
-                |
-                v
-        React.js Frontend
-                |
-                v
-          Axios Requests
-                |
-                v
-        Express.js REST APIs
-                |
-                v
-     Authentication Middleware
-                |
-                v
-       Backend Controllers
-                |
-                v
-        Mongoose Models
-                |
-                v
-             MongoDB
-                |
-                v
-       Database Operations
-                |
-                v
-       JSON API Response
-                |
-                v
-        React.js Frontend
-                |
-                v
-       Updated Dashboard
+                  USER
+                    |
+                    v
+            React.js Frontend
+                    |
+                    v
+              Axios Requests
+                    |
+                    v
+            Express.js REST APIs
+                    |
+                    v
+          Authentication Middleware
+                    |
+                    v
+             Backend Controllers
+                    |
+                    v
+              Mongoose Models
+                    |
+                    v
+                 MongoDB
+                    |
+                    v
+             Database Operations
+                    |
+                    v
+              JSON Response
+                    |
+                    v
+            React.js Frontend
+                    |
+                    v
+             Updated Interface
 ```
 
 ### Request Processing
@@ -185,16 +196,11 @@ JWT is used to authenticate users and protect private API endpoints. Passwords a
 ```text
 SmartSpend/
 │
+├── .github/
+│
 ├── client/
 │   ├── public/
 │   ├── src/
-│   │   ├── assets/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   ├── context/
-│   │   ├── App.jsx
-│   │   └── main.jsx
 │   ├── package.json
 │   └── vite.config.js
 │
@@ -207,12 +213,19 @@ SmartSpend/
 │   ├── server.js
 │   └── package.json
 │
-├── screenshots/
 ├── .gitignore
-└── README.md
+├── README.md
+│
+├── Login.png
+├── Register.png
+├── Dashboard.png
+├── Transactions.png
+├── Budgets.png
+├── Reports.png
+└── Notifications.png
 ```
 
-**Note:** The `.env` file contains sensitive configuration values and must not be uploaded to GitHub. It should be excluded using `.gitignore`.
+*Note: The project structure above represents the main application folders. Individual files and subfolders may vary depending on the implementation.*
 
 ## 8. Installation and Setup
 
@@ -239,7 +252,7 @@ npm install
 
 ### Step 3: Install Backend Dependencies
 
-Open another terminal:
+Open another terminal and navigate to the server directory:
 
 ```bash
 cd server
@@ -256,7 +269,9 @@ MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_secure_jwt_secret
 ```
 
-Replace the placeholder values with your own MongoDB connection string and a secure JWT secret.
+Replace the placeholder values with your MongoDB connection string and a secure JWT secret.
+
+Do not upload the `.env` file or expose database credentials in the GitHub repository.
 
 ### Step 5: Start the Backend Server
 
@@ -277,6 +292,7 @@ http://localhost:5000
 Open another terminal and navigate to the `client` directory:
 
 ```bash
+cd client
 npm run dev
 ```
 
@@ -342,7 +358,7 @@ The application should be tested across the following areas.
 - Database connection errors.
 - API failure handling.
 
-Testing results should be documented after executing the test cases.
+Testing results should be updated after executing the test cases.
 
 | Test Area | Result |
 |---|---|
@@ -351,44 +367,45 @@ Testing results should be documented after executing the test cases.
 | Budget Management | Update after testing |
 | Dashboard | Update after testing |
 | Financial Reports | Update after testing |
+| Notifications | Update after testing |
 
 ## 11. Application Screenshots
 
-The following screenshots demonstrate the main interfaces and functionalities of SmartSpend.
+The following screenshots showcase the main pages and functionalities of the SmartSpend application.
 
-### Login Page
+### 11.1 Login Page
 
-![Login Page](screenshots/Login.png)
+![SmartSpend Login Page](Login.png)
 
-### Registration Page
+### 11.2 Registration Page
 
-![Registration Page](screenshots/Register.png)
+![SmartSpend Registration Page](Register.png)
 
-### Dashboard
+### 11.3 Dashboard
 
-![Dashboard](screenshots/Dashboard.png)
+![SmartSpend Dashboard](Dashboard.png)
 
-### Transaction Management
+### 11.4 Transaction Management
 
-![Transaction Management](screenshots/Transactions.png)
+![SmartSpend Transactions](Transactions.png)
 
-### Budget Management
+### 11.5 Budget Management
 
-![Budget Management](screenshots/Budgets.png)
+![SmartSpend Budget Management](Budgets.png)
 
-### Financial Reports
+### 11.6 Financial Reports
 
-![Financial Reports](screenshots/Reports.png)
+![SmartSpend Financial Reports](Reports.png)
 
-### Notification Center
+### 11.7 Notification Center
 
-![Notification Center](screenshots/Notifications.png)
-
-*Add the corresponding screenshot files to the `screenshots` folder. Remove any screenshot section for a feature that is not implemented.*
+![SmartSpend Notifications](Notifications.png)
 
 ## 12. AI-Assisted Development Experience – Code0
 
-Code0 was used as an AI-assisted development tool during the development process. It can support repository exploration, implementation planning, code assistance, debugging, and testing.
+Code0 was used as an AI-assisted development tool during the development process.
+
+It supported development activities such as repository exploration, implementation planning, code assistance, and debugging.
 
 AI-generated suggestions were reviewed, and changes were checked by running and testing the application.
 
@@ -403,15 +420,15 @@ For each task, include:
 3. The changes made to the project.
 4. How the changes were verified.
 
-**Example task areas (include only those actually performed):**
+Possible task areas include:
 
-- Repository exploration and understanding the project structure.
+- Understanding the existing project structure.
 - Planning frontend and backend implementation.
 - Developing or reviewing REST API functionality.
 - Building or improving React components.
 - Debugging errors and validating application behaviour.
 
-Replace this section with your actual prompts, outcomes, and verification details before submission. Do not claim Code0 contributions that you did not use or verify.
+**Important:** Replace this section with your actual Code0 prompts, outcomes, and verification details before submission. Do not claim tasks that you did not perform using Code0.
 
 ## 13. Future Enhancements
 
@@ -432,6 +449,6 @@ Developing SmartSpend provided practical experience in building and integrating 
 
 ---
 
-**Project:** SmartSpend – Personal Finance Management System  
-**Technology:** MERN Stack  
-**Developed as part of:** Software Developer Intern Practical Assessment
+**Project Name:** SmartSpend – Personal Finance Management System
+
+**Technology:** MERN Stack
