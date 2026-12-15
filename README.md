@@ -403,32 +403,32 @@ The following screenshots showcase the main pages and functionalities of the Sma
 
 ## 12. AI-Assisted Development Experience – Code0
 
-Code0 was used as an AI-assisted development tool during the development process.
+Code0 was used as an AI-assisted development tool during the SmartSpend project to support development planning, feature enhancement, and code assistance.
 
-It supported development activities such as repository exploration, implementation planning, code assistance, and debugging.
+### Task 1: Smart Notification Center
 
-AI-generated suggestions were reviewed, and changes were checked by running and testing the application.
+**Objective:** Enhance the existing notification bell icon by implementing a functional notification center.
 
-### Development Tasks
+**Requirements discussed:**
+- Generate budget alerts when spending reaches 80% and 100% of the allocated budget.
+- Provide notifications for relevant transaction events.
+- Display the unread notification count on the notification bell.
+- Allow users to mark individual notifications as read.
+- Provide an option to mark all notifications as read.
+- Maintain user-specific notifications.
+- Prevent duplicate budget alerts.
+- Integrate the notification dropdown with the backend and frontend.
 
-Document three to five actual tasks completed with Code0.
+**Verification:** Document the actual implementation and testing performed, including which notification events and notification management actions were verified.
 
-For each task, include:
+### AI-Assisted Development Approach
 
-1. The prompt given to Code0.
-2. The assistance provided by Code0.
-3. The changes made to the project.
-4. How the changes were verified.
+- Used AI assistance to explore development requirements.
+- Prepared feature-specific implementation requirements.
+- Reviewed suggested code and implementation approaches.
+- Checked application behaviour through testing and debugging.
 
-Possible task areas include:
-
-- Understanding the existing project structure.
-- Planning frontend and backend implementation.
-- Developing or reviewing REST API functionality.
-- Building or improving React components.
-- Debugging errors and validating application behaviour.
-
-**Important:** Replace this section with your actual Code0 prompts, outcomes, and verification details before submission. Do not claim tasks that you did not perform using Code0.
+AI-generated suggestions were treated as development assistance, and implementation results were reviewed rather than accepted without verification.
 
 ## 13. Future Enhancements
 
