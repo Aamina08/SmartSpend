@@ -1,0 +1,437 @@
+# SmartSpend – Personal Finance Management System
+
+SmartSpend is a full-stack personal finance management web application developed using the MERN stack. It helps users track their income and expenses, manage monthly budgets, monitor spending patterns, and understand their financial activities through an interactive dashboard.
+
+## Table of Contents
+
+1. [Project Overview](#1-project-overview)
+2. [Problem Statement](#2-problem-statement)
+3. [Objectives](#3-objectives)
+4. [Features](#4-features)
+5. [Technology Stack](#5-technology-stack)
+6. [Application Architecture](#6-application-architecture)
+7. [Project Structure](#7-project-structure)
+8. [Installation and Setup](#8-installation-and-setup)
+9. [API Overview](#9-api-overview)
+10. [Testing and Validation](#10-testing-and-validation)
+11. [Application Screenshots](#11-application-screenshots)
+12. [AI-Assisted Development Experience – Code0](#12-ai-assisted-development-experience--code0)
+13. [Future Enhancements](#13-future-enhancements)
+14. [Conclusion](#14-conclusion)
+
+
+## 1. Project Overview
+
+SmartSpend provides a centralized platform for managing personal finances. Users can record income and expenses, organize transactions by category, create monthly budgets, and monitor their financial progress.
+
+The application presents important financial information through an interactive dashboard and visual reports, helping users understand their spending habits and make better financial decisions.
+
+## 2. Problem Statement
+
+Managing personal finances manually can be difficult when handling multiple income sources, daily expenses, and monthly spending limits. Manual tracking through notebooks or spreadsheets requires repeated calculations and makes it challenging to monitor spending patterns.
+
+SmartSpend addresses these challenges by providing a digital platform that organizes financial transactions, tracks monthly budgets, and displays financial summaries through visual representations.
+
+## 3. Objectives
+
+- Simplify income and expense tracking.
+- Provide a centralized financial management platform.
+- Help users maintain monthly spending limits.
+- Monitor category-wise expenses.
+- Display financial summaries and reports.
+- Maintain secure, user-specific financial records.
+- Provide a responsive and user-friendly interface.
+
+## 4. Features
+
+### 4.1 User Authentication
+
+- User registration and login.
+- Secure password hashing using bcrypt.
+- JWT-based authentication.
+- Token validity of seven days.
+- Protected API routes.
+- User-specific access to financial records.
+
+### 4.2 Interactive Dashboard
+
+- Display total income, total expenses, and available balance.
+- Show current-month expenses.
+- Visualize income versus expenses.
+- Display category-wise expense breakdown.
+- Show recent transactions.
+
+### 4.3 Transaction Management
+
+- Add income and expense transactions.
+- Edit existing transactions.
+- Delete transactions.
+- Search transactions by title.
+- Filter transactions by transaction type.
+- Store transaction amount, category, date, and optional notes.
+
+### 4.4 Monthly Budget Management
+
+- Create monthly budgets based on spending categories.
+- Set spending limits for individual categories.
+- Monitor expenses against allocated budgets.
+- Display remaining budget and utilization percentage.
+- Provide alerts when spending approaches or exceeds the budget limit.
+
+### 4.5 Financial Reports
+
+- View income and expense summaries.
+- Analyze financial activity over six months.
+- View current-month category-wise expenses.
+- Display financial information using interactive charts.
+
+### 4.6 Responsive User Interface
+
+- Dashboard with sidebar navigation.
+- Responsive layouts for desktop and mobile devices.
+- Indian Rupee (₹) currency formatting.
+- Simple and user-friendly interface.
+
+## 5. Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React.js, Vite, JavaScript |
+| Styling | CSS |
+| API Integration | Axios |
+| Navigation | React Router DOM |
+| Charts | Recharts |
+| Icons | Lucide React |
+| Backend | Node.js, Express.js |
+| Database | MongoDB |
+| ODM | Mongoose |
+| Authentication | JSON Web Token (JWT) |
+| Password Security | bcryptjs |
+| Development Tools | VS Code, Git, GitHub, Code0 |
+
+## 6. Application Architecture
+
+SmartSpend follows a client-server architecture with three main layers.
+
+### Frontend Layer
+
+The React.js frontend provides the user interface, handles user interactions, and communicates with the backend using Axios.
+
+### Backend Layer
+
+The Node.js and Express.js backend handles API requests, authentication, input validation, and application business logic.
+
+### Database Layer
+
+MongoDB stores user information, transactions, and monthly budget details. Mongoose is used for schema definition and database operations.
+
+### Authentication Layer
+
+JWT is used to authenticate users and protect private API endpoints. Passwords are hashed using bcryptjs before being stored in the database.
+
+### Architecture Flow
+
+```text
+              USER
+                |
+                v
+        React.js Frontend
+                |
+                v
+          Axios Requests
+                |
+                v
+        Express.js REST APIs
+                |
+                v
+     Authentication Middleware
+                |
+                v
+       Backend Controllers
+                |
+                v
+        Mongoose Models
+                |
+                v
+             MongoDB
+                |
+                v
+       Database Operations
+                |
+                v
+       JSON API Response
+                |
+                v
+        React.js Frontend
+                |
+                v
+       Updated Dashboard
+```
+
+### Request Processing
+
+1. The user interacts with the React application.
+2. Axios sends an HTTP request to the backend.
+3. Express.js receives and routes the request.
+4. Authentication middleware verifies the JWT for protected operations.
+5. Controllers validate the request and execute the required logic.
+6. Mongoose communicates with MongoDB.
+7. MongoDB returns the requested data or operation result.
+8. The backend sends a JSON response.
+9. React updates the interface based on the response.
+
+## 7. Project Structure
+
+```text
+SmartSpend/
+│
+├── client/
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── context/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── package.json
+│   └── vite.config.js
+│
+├── server/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── server.js
+│   └── package.json
+│
+├── screenshots/
+├── .gitignore
+└── README.md
+```
+
+**Note:** The `.env` file contains sensitive configuration values and must not be uploaded to GitHub. It should be excluded using `.gitignore`.
+
+## 8. Installation and Setup
+
+### Prerequisites
+
+- Node.js and npm.
+- MongoDB installed locally or a MongoDB Atlas account.
+- Git.
+- Visual Studio Code or another code editor.
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/Aamina08/SmartSpend.git
+cd SmartSpend
+```
+
+### Step 2: Install Frontend Dependencies
+
+```bash
+cd client
+npm install
+```
+
+### Step 3: Install Backend Dependencies
+
+Open another terminal:
+
+```bash
+cd server
+npm install
+```
+
+### Step 4: Configure Environment Variables
+
+Create a `.env` file inside the `server` directory.
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secure_jwt_secret
+```
+
+Replace the placeholder values with your own MongoDB connection string and a secure JWT secret.
+
+### Step 5: Start the Backend Server
+
+From the `server` directory, run:
+
+```bash
+npm run dev
+```
+
+The backend server runs at:
+
+```text
+http://localhost:5000
+```
+
+### Step 6: Start the Frontend Application
+
+Open another terminal and navigate to the `client` directory:
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed by Vite in your browser. The default development URL is:
+
+```text
+http://localhost:5173
+```
+
+## 9. API Overview
+
+The backend provides RESTful APIs for authentication, transaction management, budgets, and dashboard information.
+
+| API Endpoint | Purpose |
+|---|---|
+| `/api/auth` | User registration and authentication |
+| `/api/transactions` | Transaction management |
+| `/api/budgets` | Monthly budget management |
+| `/api/dashboard/summary` | Dashboard financial summary |
+
+Protected endpoints require valid authentication.
+
+## 10. Testing and Validation
+
+The application should be tested across the following areas.
+
+### Authentication Testing
+
+- User registration.
+- Login with valid credentials.
+- Rejection of invalid credentials.
+- Password hashing verification.
+- Protected API access.
+- User-specific data access.
+
+### Transaction Testing
+
+- Income and expense creation.
+- Transaction updates and deletion.
+- Search and filtering.
+- Validation of transaction amounts and required fields.
+
+### Budget Testing
+
+- Budget creation.
+- Spending and remaining-balance calculations.
+- Budget threshold alerts.
+- Budget calculations after transaction changes.
+
+### Dashboard and Report Testing
+
+- Income and expense totals.
+- Available balance calculation.
+- Monthly expense summaries.
+- Chart data accuracy.
+- Category-wise expense calculations.
+
+### Error Handling
+
+- Missing required fields.
+- Invalid input values.
+- Unauthorized API requests.
+- Database connection errors.
+- API failure handling.
+
+Testing results should be documented after executing the test cases.
+
+| Test Area | Result |
+|---|---|
+| Authentication | Update after testing |
+| Transaction Management | Update after testing |
+| Budget Management | Update after testing |
+| Dashboard | Update after testing |
+| Financial Reports | Update after testing |
+
+## 11. Application Screenshots
+
+The following screenshots demonstrate the main interfaces and functionalities of SmartSpend.
+
+### Login Page
+
+![Login Page](screenshots/Login.png)
+
+### Registration Page
+
+![Registration Page](screenshots/Register.png)
+
+### Dashboard
+
+![Dashboard](screenshots/Dashboard.png)
+
+### Transaction Management
+
+![Transaction Management](screenshots/Transactions.png)
+
+### Budget Management
+
+![Budget Management](screenshots/Budgets.png)
+
+### Financial Reports
+
+![Financial Reports](screenshots/Reports.png)
+
+### Notification Center
+
+![Notification Center](screenshots/Notifications.png)
+
+*Add the corresponding screenshot files to the `screenshots` folder. Remove any screenshot section for a feature that is not implemented.*
+
+## 12. AI-Assisted Development Experience – Code0
+
+Code0 was used as an AI-assisted development tool during the development process. It can support repository exploration, implementation planning, code assistance, debugging, and testing.
+
+AI-generated suggestions were reviewed, and changes were checked by running and testing the application.
+
+### Development Tasks
+
+Document three to five actual tasks completed with Code0.
+
+For each task, include:
+
+1. The prompt given to Code0.
+2. The assistance provided by Code0.
+3. The changes made to the project.
+4. How the changes were verified.
+
+**Example task areas (include only those actually performed):**
+
+- Repository exploration and understanding the project structure.
+- Planning frontend and backend implementation.
+- Developing or reviewing REST API functionality.
+- Building or improving React components.
+- Debugging errors and validating application behaviour.
+
+Replace this section with your actual prompts, outcomes, and verification details before submission. Do not claim Code0 contributions that you did not use or verify.
+
+## 13. Future Enhancements
+
+- Export financial reports as PDF or Excel files.
+- Add recurring transaction support.
+- Provide personalized spending insights.
+- Add additional financial analytics.
+- Improve notification and reminder functionality.
+- Introduce additional dashboard customization options.
+
+## 14. Conclusion
+
+SmartSpend is a personal finance management application designed to simplify income and expense tracking, monthly budgeting, and financial reporting.
+
+The project demonstrates full-stack web development concepts, including React.js frontend development, REST API integration, Node.js and Express.js backend development, MongoDB database management, authentication, and application validation.
+
+Developing SmartSpend provided practical experience in building and integrating frontend, backend, and database components into a complete web application.
+
+---
+
+**Project:** SmartSpend – Personal Finance Management System  
+**Technology:** MERN Stack  
+**Developed as part of:** Software Developer Intern Practical Assessment
